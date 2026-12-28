@@ -1,0 +1,15 @@
+# Paste this as the FINAL step of an existing GitHub Actions job that publishes
+# the ZIP to GitHub Releases. This is a step snippet, not a standalone workflow.
+# Create a Vercel Deploy Hook and save it as the VERCEL_DEPLOY_HOOK repository secret.
+# IMPORTANT: The step must run only after your publish step succeeds.
+- name: Notify central Vercel hosting deployment
+  env:
+    VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+  run: |
+    if [ -z "$VERCEL_DEPLOY_HOOK" ]; then
+      echo "Missing VERCEL_DEPLOY_HOOK secret" >&2
+      exit 1
+    fi
+    curl --fail-with-body --show-error --silent --retry 3 \
+      --max-time 30 \
+      --request POST "$VERCEL_DEPLOY_HOOK"

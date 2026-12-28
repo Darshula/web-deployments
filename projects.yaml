@@ -1,0 +1,24 @@
+# Each project ships an HTML website in a ZIP asset attached to a GitHub Release.
+# Add a domain to Vercel > Project > Settings > Domains before using it here.
+projects:
+  - id: opengl-engine
+    source:
+      repository: Darshula/OpenGLGameEngine
+      release: latest
+      asset: "*-webgl.zip"
+    hosting:
+      - domain: tanmay.pfolio.dev
+        path: /OpenGLGameEngine/
+    entrypoint: index.html
+    spa: false
+
+  - id: portfolio
+    source:
+      repository: Darshula/darshula.github.io
+      release: latest
+      asset: "darshula.github.io-*.zip"
+    hosting:
+      - domain: tanmay.pfolio.dev
+        path: /
+    entrypoint: index.html
+    spa: false
